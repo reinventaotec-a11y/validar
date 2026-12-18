@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validación de certificados Reinventa OTEC</title>
+<meta name="claude:search" content="Página pública para comprobar si un certificado de aprobación o participación emitido por Reinventa OTEC es auténtico. Se abre al escanear el código QR del certificado o al escribir su código de verificación, y muestra el nombre, el curso, la asistencia, la nota y las horas. Similar a un verificador de diplomas o validador de certificados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08182f);--ink:light-dark(#0b2340,#e8eef7);--soft:light-dark(#5a6b82,#a9b7ca);--navy:#0b346b;--card:light-dark(#ffffff,#0f2544);--line:light-dark(#dbe3ee,#22406a);--ok:light-dark(#11804a,#4fd18b);--okbg:light-dark(#e8f6ee,#0f3a28);--bad:light-dark(#c0272d,#ff7b7f);--badbg:light-dark(#fdecec,#43191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:28px 16px 84px;position:relative;overflow:hidden}
+.wrap{max-width:760px;margin:0 auto}
+.brand{font:800 15px/1 Montserrat,sans-serif;letter-spacing:.02em;opacity:.85;margin:0}
+h1{font:800 clamp(30px,6vw,46px)/1.05 Montserrat,sans-serif;margin:10px 0 8px}
+header p{margin:0;max-width:34em;color:#d6e2f3}
+.tiles{position:absolute;inset:auto 0 0 auto;width:240px;height:100%;pointer-events:none}
+.tiles i{position:absolute;display:block;transform:rotate(45deg)}
+main{padding:0 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:-56px auto 0;max-width:760px;padding:24px;position:relative;box-shadow:0 10px 30px rgba(11,52,107,.12)}
+label{display:block;font:700 15px Montserrat,sans-serif;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 260px;font:600 17px/1.2 "Open Sans",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);text-transform:uppercase;min-height:48px}
+input:focus{outline:none;border-color:#2f7fd6}
+button{font:700 16px Montserrat,sans-serif;padding:12px 22px;border:0;border-radius:10px;background:var(--navy);color:#fff;min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+#res{margin-top:22px}
+.status{display:flex;gap:14px;align-items:center;border-radius:12px;padding:16px 18px}
+.status b{display:block;font:800 22px/1.15 Montserrat,sans-serif}
+.status span{font-size:14px}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}
+.mark{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 24px Montserrat}
+.ok .mark{background:var(--ok)}.bad .mark{background:var(--bad)}
+.who{font:800 clamp(22px,4vw,28px)/1.15 Montserrat,sans-serif;margin:22px 0 2px}
+.course{font-size:18px;margin:0 0 16px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+dl div{background:var(--card);padding:12px 14px}
+dt{color:var(--soft);font-size:13px}dd{margin:0;font-weight:600;font-size:17px}
+footer{max-width:760px;margin:28px auto 0;color:var(--soft);font-size:13px;text-align:center}
+.wait{color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){#res>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">REINVENTA OTEC</p>
+    <h1>Validación de certificados</h1>
+    <p>Comprueba que un certificado de aprobación o participación fue emitido por Reinventa OTEC.</p>
+  </div>
+  <div class="tiles" aria-hidden="true">
+    <i style="width:70px;height:70px;right:30px;top:20px;background:#e5332a"></i>
+    <i style="width:46px;height:46px;right:120px;top:70px;background:#f39200"></i>
+    <i style="width:58px;height:58px;right:60px;top:110px;background:#009fe3"></i>
+    <i style="width:34px;height:34px;right:170px;top:20px;background:#95c11f"></i>
+    <i style="width:40px;height:40px;right:10px;top:150px;background:#c8177d"></i>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <form id="f">
+      <label for="code">Código de verificación</label>
+      <div class="row">
+        <input id="code" autocomplete="off" spellcheck="false" placeholder="RD-2026-12-366-K7F3Q9XA">
+        <button type="submit">Validar</button>
+      </div>
+      <p class="hint">Está impreso en el certificado, bajo el código QR. Al escanear el QR se valida solo.</p>
+    </form>
+    <div id="res" aria-live="polite"></div>
+  </section>
+  <footer>
+    <p>Reinventa OTEC · Resolución Sence N° 3270 · OTEC certificado bajo Norma NCh 2728</p>
+    <p>Privacidad: esta página solo muestra los datos de un certificado a quien tiene su código de verificación, y el RUT aparece parcialmente oculto. Los datos se usan únicamente para acreditar la autenticidad del certificado, conforme a la Ley N° 21.719 de protección de datos personales. Para consultas o para ejercer sus derechos, contacte a Reinventa OTEC.</p>
+  </footer>
+</main>
+<script src="sha256.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const res = $('res'), input = $('code');
+  let datos = null;
+  const cargar = fetch('registros.json').then(r => r.json()).then(d => (datos = d));
+
+  const norm = s => (s || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').replace(/^#/, '');
+
+  function descifrar(t, b64) {
+    const ct = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const out = new Uint8Array(ct.length);
+    for (let i = 0, blk = 0; i < ct.length; blk++) {
+      const ks = sha256.array('k:' + t + ':' + blk);
+      for (let j = 0; j < 32 && i < ct.length; j++, i++) out[i] = ct[i] ^ ks[j];
+    }
+    return JSON.parse(new TextDecoder().decode(out));
+  }
+
+  function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function estado(ok, titulo, sub) {
+    const s = el('div', 'status ' + (ok ? 'ok' : 'bad'));
+    s.append(el('div', 'mark', ok ? '✓' : '✕'));
+    const t = el('div'); t.append(el('b', null, titulo), el('span', null, sub)); s.append(t);
+    return s;
+  }
+
+  function mostrar(c) {
+    res.replaceChildren();
+    const vigente = (c.estado || 'vigente') === 'vigente';
+    res.append(estado(vigente, vigente ? 'Certificado válido' : 'Certificado anulado',
+      vigente ? 'Emitido por Reinventa OTEC' : 'Este certificado fue anulado por Reinventa OTEC'));
+    res.append(el('p', 'who', c.nombre));
+    res.append(el('p', 'course', 'Certificado de ' + (c.tipo || '').toLowerCase() + ' del curso ' + c.curso));
+    const dl = el('dl');
+    const filas = [
+      ['RUT', c.rut], ['Fechas del curso', c.fechas], ['Asistencia', c.asistencia],
+      ['Nota', c.nota], ['Duración', c.horas ? c.horas + ' horas ' + (c.tipo_horas || '') : ''],
+      ['Fecha de emisión', c.emision], ['N° de registro', c.codigo]
+    ];
+    for (const [k, v] of filas) if (v) { const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); dl.append(d); }
+    res.append(dl);
+  }
+
+  async function validar(raw) {
+    const t = norm(raw);
+    if (!t) { res.replaceChildren(); return; }
+    res.replaceChildren(el('p', 'wait', 'Validando…'));
+    try { await cargar; } catch (e) {
+      res.replaceChildren(estado(false, 'No se pudo validar ahora', 'Revisa tu conexión e inténtalo de nuevo.')); return;
+    }
+    const c = datos[sha256('id:' + t)];
+    if (!c) {
+      res.replaceChildren(estado(false, 'No encontramos este certificado',
+        'Revisa que el código esté completo, incluidas las letras del final. Si el problema sigue, contacta a Reinventa OTEC.'));
+      return;
+    }
+    try { mostrar(descifrar(t, c)); } catch (e) {
+      res.replaceChildren(estado(false, 'No se pudo leer este certificado', 'Contacta a Reinventa OTEC.'));
+    }
+  }
+
+  $('f').addEventListener('submit', e => { e.preventDefault(); location.hash = norm(input.value); validar(input.value); });
+  function desdeHash() { const h = location.hash.slice(1); if (h) { input.value = h; validar(h); } }
+  addEventListener('hashchange', desdeHash);
+  desdeHash();
+}
+</script>
+</body>
+</html>
